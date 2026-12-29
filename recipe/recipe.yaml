@@ -55,7 +55,13 @@ tests:
       include:
         - coin/CoinSort.hpp
       lib:
-        - CoinUtils
+        - if: unix
+          then:
+            - CoinUtils
+      files:
+        - if: win
+          then:
+            - Library/lib/libCoinUtils.lib
 
 about:
   homepage: https://github.com/coin-or/CoinUtils
