@@ -35,3 +35,11 @@ if [[ "${CONDA_BUILD_CROSS_COMPILATION:-}" != "1" || "${CROSSCOMPILING_EMULATOR}
 fi
 
 make install
+
+# coinutils_addlibs.txt mixes a backslash prefix (from `$(CYGPATH_W) @abs_lib_dir@`
+# in the MSVC install hook) with forward-slash paths (from the --with-blas-lib
+# mkl_rt.lib path in COINUTILSLIB_LIBS_INSTALLED). rattler-build rejects files
+# containing the build prefix in both forms, so normalize to forward slashes.
+if [[ "${target_platform}" == win-* ]]; then
+  sed -i 's|\\|/|g' "${USE_PREFIX}/share/coin/doc/CoinUtils/coinutils_addlibs.txt"
+fi
