@@ -1,5 +1,5 @@
 {% set name = "coin-or-utils" %}
-{% set version = "2.11.13" %}
+{% set version = "2.11.14" %}
 
 package:
   name: {{ name|lower }}
@@ -7,12 +7,12 @@ package:
 
 source:
   url: https://github.com/coin-or/CoinUtils/archive/releases/{{ version }}.tar.gz
-  sha256: ddfea48e10209215748bc9f90a8c04abbb912b662c1aefaf280018d0a181ef79
+  sha256: 251daad730afaeadba20d6a4abca7cd162ae88b06f70d6b877ebb67a1bca95c6
   patches:
     - 0001-Patch-for-downstream.patch
 
 build:
-  number: 1
+  number: 0
   run_exports:
     - {{ pin_subpackage(name, min_pin='x.x', max_pin='x.x') }}
 
